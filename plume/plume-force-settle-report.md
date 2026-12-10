@@ -1,6 +1,5 @@
 # Target
 
-
 In-scope staking contracts under `plume/src/` (`PlumeStaking.sol`, `PlumeStakingRewardTreasury.sol`, `facets/*`, `lib/PlumeRewardLogic.sol`). Upstream: https://github.com/plumenetwork/contracts/tree/main/plume
 
 # Summary
