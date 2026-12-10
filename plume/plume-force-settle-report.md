@@ -1,8 +1,5 @@
 # Target
 
-https://github.com/immunefi-team/attackathon-plume-network/tree/main/plume
-
-https://github.com/immunefi-team/attackathon-plume-network
 
 In-scope staking contracts under `plume/src/` (`PlumeStaking.sol`, `PlumeStakingRewardTreasury.sol`, `facets/*`, `lib/PlumeRewardLogic.sol`). Upstream: https://github.com/plumenetwork/contracts/tree/main/plume
 
@@ -59,7 +56,7 @@ End-to-end impact, measured in the PoC (8/8 tests pass, BEFORE vs AFTER on ident
 - The attacker does not profit — the destroyed value stays locked in the treasury. This is a permissionless, permanent zeroing of stakers' already-accrued rewards for ~70k gas: griefing-grade cost, victim losses equal to 100% of their pending rewards, warranting High severity.
 
 ## PoC
-
+Attached PoC `ForceSettleImpact.t.sol`
 ## Mitigation
 
 1. Settle before flipping the slash flag: at the top of `_performSlash` (plume/src/facets/ValidatorFacet.sol:785), before `slashed = true`, call `_settleCommissionForValidatorUpToNow($, validatorId)` for every reward token — mirroring the deactivation path (plume/src/facets/ValidatorFacet.sol:272-284). This closes the asymmetry at its root: the pending pre-slash segment is accrued while the validator is still on the active code path.
